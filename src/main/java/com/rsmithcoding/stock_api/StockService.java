@@ -1,0 +1,48 @@
+package com.rsmithcoding.stock_api;
+
+import org.springframework.stereotype.Service;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class StockService {
+
+    private final ProductRepository productRepository;
+
+    public StockService(ProductRepository productRepository){
+        this.productRepository = productRepository;
+    }
+
+    public Product findByName(String name) {
+
+        return productRepository.findByName(name)
+                .orElseThrow(() -> new RuntimeException("Product with name " + name + " not found"));
+
+    }
+
+    public List<Product> findAll(){
+        return productRepository.findAll();
+    }
+
+    public double totalStockValue(){
+        double total = 0;
+        for(Product product : productRepository.findAll()){
+            total += product.stockValue();
+        }
+        return total;
+    }
+
+    public List<Product> findLowStock(){
+
+        List<Product> lowStock = new ArrayList<>();
+
+        for(Product product : productRepository.findAll()) {
+            if(product.levelIsLow()){
+                lowStock.add(product);
+            }
+        }
+        return lowStock;
+
+    }
+}
+

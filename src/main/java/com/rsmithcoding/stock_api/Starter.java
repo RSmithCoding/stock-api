@@ -1,6 +1,5 @@
 package com.rsmithcoding.stock_api;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
