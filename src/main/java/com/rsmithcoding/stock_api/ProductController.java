@@ -1,9 +1,7 @@
 package com.rsmithcoding.stock_api;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -35,5 +33,21 @@ public class ProductController {
     @GetMapping("/total-value")
     public double totalStockValue(){
         return stockService.totalStockValue();
+    }
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public Product addProduct(@RequestBody AddProductRequest addRequest){
+        return stockService.addProduct(addRequest.name(), addRequest.price(), addRequest.quantity(), addRequest.reorder());
+    }
+
+    @PostMapping("/{name}/sell")
+    public Product sellProduct(@PathVariable String name, @RequestBody QuantityRequest request){
+        return stockService.sellProduct(name, request.quantity());
+    }
+
+    @PostMapping("/{name}/receive")
+    public Product receiveProduct(@PathVariable String name, @RequestBody QuantityRequest request){
+        return stockService.receiveProduct(name, request.quantity());
     }
 }

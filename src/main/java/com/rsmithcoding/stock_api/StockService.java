@@ -44,5 +44,36 @@ public class StockService {
         return lowStock;
 
     }
+    public Product addProduct(String name, double price, int quantity, int reorder) {
+
+        Product product = new Product(name, price, quantity, reorder);
+
+        if(productRepository.findByName(name).isPresent()) {
+            throw new RuntimeException("Product with name " + name + " already exists");
+        }
+        else {
+            return productRepository.save(new Product(name, price, quantity, reorder));
+        }
+    }
+
+    public Product sellProduct(String name, int quantity){
+
+        Product product = findByName(name);
+
+        if(!product.checkStock(quantity)){
+            throw new RuntimeException("Sorry only " + product.getQuantity() + " left");
+        }
+        else{
+            product.downStock(quantity);
+            return productRepository.save(product);
+        }
+    }
+
+    public Product receiveProduct(String name, int quantity){
+
+        Product product = findByName(name);
+        product.addStock(quantity);
+        return productRepository.save(product);
+    }
 }
 
