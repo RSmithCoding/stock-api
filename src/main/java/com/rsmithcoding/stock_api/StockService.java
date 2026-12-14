@@ -1,6 +1,8 @@
 package com.rsmithcoding.stock_api;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,9 +10,12 @@ import java.util.List;
 public class StockService {
 
     private final ProductRepository productRepository;
+    private final HistoryService historyService;
 
-    public StockService(ProductRepository productRepository){
+    public StockService(ProductRepository productRepository, HistoryService historyService) {
+
         this.productRepository = productRepository;
+        this.historyService = historyService;
     }
 
     public Product findByName(String name) {
@@ -54,6 +59,7 @@ public class StockService {
         return productRepository.save(product);
     }
 
+    @Transactional
     public Product sellProduct(String name, int quantity){
 
         if (quantity <= 0) {
@@ -67,10 +73,13 @@ public class StockService {
         }
         else{
             product.downStock(quantity);
-            return productRepository.save(product);
+            Product savedProduct = productRepository.save(product);
+            historyService.record("sale", product.getName(), product.getPrice(), quantity);
+            return savedProduct;
         }
     }
 
+    @Transactional
     public Product receiveProduct(String name, int quantity){
 
         if(quantity <= 0) {
@@ -79,7 +88,9 @@ public class StockService {
 
         Product product = findByName(name);
         product.addStock(quantity);
-        return productRepository.save(product);
+        Product savedProduct = productRepository.save(product);
+        historyService.record("delivery", product.getName(), product.getPrice(), quantity);
+        return savedProduct;
     }
 }
 

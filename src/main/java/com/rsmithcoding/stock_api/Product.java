@@ -25,12 +25,6 @@ public class Product {
 
     public Product(){}
 
-
-    @Override
-    public String toString(){
-        return "%-20s £ %-12.2f %-14d %-14d £ %.2f".formatted(this.name, this.price, this.quantity, this.reorder, this.stockValue());
-    }
-
     public void addStock(int amount){
         this.quantity += amount;
     }
