@@ -16,7 +16,7 @@ public class StockService {
     public Product findByName(String name) {
 
         return productRepository.findByName(name)
-                .orElseThrow(() -> new RuntimeException("Product with name " + name + " not found"));
+                .orElseThrow(() -> new ProductNotFoundException("Product with name " + name + " not found"));
 
     }
 
@@ -49,7 +49,7 @@ public class StockService {
         Product product = new Product(name, price, quantity, reorder);
 
         if(productRepository.findByName(name).isPresent()) {
-            throw new RuntimeException("Product with name " + name + " already exists");
+            throw new DuplicateProductException("Product with name " + name + " already exists");
         }
         else {
             return productRepository.save(new Product(name, price, quantity, reorder));
@@ -61,7 +61,7 @@ public class StockService {
         Product product = findByName(name);
 
         if(!product.checkStock(quantity)){
-            throw new RuntimeException("Sorry only " + product.getQuantity() + " left");
+            throw new InsufficientStockException("Sorry only " + product.getQuantity() + " left");
         }
         else{
             product.downStock(quantity);
