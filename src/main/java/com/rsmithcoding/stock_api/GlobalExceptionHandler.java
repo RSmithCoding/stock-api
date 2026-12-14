@@ -16,16 +16,23 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(InsufficientStockException.class)
-    public ResponseEntity<ErrorResponse> handleInsufficientStockException(InsufficientStockException e){
+    public ResponseEntity<ErrorResponse> handleInsufficientStock(InsufficientStockException e){
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse(e.getMessage()));
     }
 
     @ExceptionHandler(DuplicateProductException.class)
-    public ResponseEntity<ErrorResponse> handleDuplicateProductException(DuplicateProductException e){
+    public ResponseEntity<ErrorResponse> handleDuplicateProduct(DuplicateProductException e){
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(e.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidQuantityException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidQuantity(InvalidQuantityException e){
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse(e.getMessage()));
     }
 }

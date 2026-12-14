@@ -12,11 +12,8 @@ public class Product {
     private Long id;
     @Column(unique = true, nullable = false)
     private String name;
-    @Column
     private double price;
-    @Column
     private int quantity;
-    @Column
     private int reorder;
 
     public Product(String name, double price, int quantity, int reorder){

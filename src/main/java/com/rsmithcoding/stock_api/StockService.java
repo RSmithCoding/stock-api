@@ -51,17 +51,19 @@ public class StockService {
         if(productRepository.findByName(name).isPresent()) {
             throw new DuplicateProductException(name);
         }
-        else {
-            return productRepository.save(new Product(name, price, quantity, reorder));
-        }
+        return productRepository.save(product);
     }
 
     public Product sellProduct(String name, int quantity){
 
+        if (quantity <= 0) {
+            throw new InvalidQuantityException(quantity);
+        }
+
         Product product = findByName(name);
 
         if(!product.checkStock(quantity)){
-            throw new InsufficientStockException(product.getQuantity());
+            throw new InsufficientStockException(product.getName(), product.getQuantity());
         }
         else{
             product.downStock(quantity);
@@ -70,6 +72,10 @@ public class StockService {
     }
 
     public Product receiveProduct(String name, int quantity){
+
+        if(quantity <= 0) {
+            throw new InvalidQuantityException(quantity);
+        }
 
         Product product = findByName(name);
         product.addStock(quantity);
