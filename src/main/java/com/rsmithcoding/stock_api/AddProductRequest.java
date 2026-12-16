@@ -1,4 +1,11 @@
 package com.rsmithcoding.stock_api;
 
-public record AddProductRequest(String name, double price, int quantity, int reorder) {
-}
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+
+public record AddProductRequest(
+        @NotBlank String name,
+        @Positive double price,
+        @PositiveOrZero int quantity,
+        @PositiveOrZero int reorder) { }
