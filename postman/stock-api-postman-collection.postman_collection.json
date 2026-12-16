@@ -1,0 +1,482 @@
+{
+  "info": {
+    "_postman_id": "536d2b35-26a5-4694-be07-c40223ebb56a",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60863207",
+    "_collection_link": "https://go.postman.co/collection/60863207-536d2b35-26a5-4694-be07-c40223ebb56a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "localhost:8080/products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8080/products/low-stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/low-stock",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "low-stock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8080/products/total-value",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/total-value",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "total-value"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sell Product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 30}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/pens/sell",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "pens",
+            "sell"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ReceiveProduct",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 50}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/staplers/receive",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "staplers",
+            "receive"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8080/history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8080/history?status=sale",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history?status=sale",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "sale"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:8080/history?status=delivery",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history?status=delivery",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "delivery"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "History Total All",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history/total",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history",
+            "total"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "History Total Sale",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history/total?status=sale",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history",
+            "total"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "sale"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "History Total Delivery",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/history/total?status=delivery",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "history",
+            "total"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "delivery"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Duplicate Product Error",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pens\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Product Not Found Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n        \"name\": \"pencils\",\n        \"price\": 0.5,\n        \"quantity\": 100,\n        \"reorder\": 15\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/glue",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "glue"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Quantity Error",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": -5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/pens/sell",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "pens",
+            "sell"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Insufficient Stock Error",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 500}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products/pens/sell",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "pens",
+            "sell"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

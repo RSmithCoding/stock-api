@@ -32,7 +32,6 @@ public class HistoryService {
             if (status.equals("all") || item.getStatus().equals(status)) {
                 total += item.lineTotal();
             }
-
         }
         return total;
     }
