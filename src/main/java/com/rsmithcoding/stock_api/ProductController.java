@@ -1,5 +1,6 @@
 package com.rsmithcoding.stock_api;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,17 +38,17 @@ public class ProductController {
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public Product addProduct(@RequestBody AddProductRequest addRequest){
+    public Product addProduct(@Valid @RequestBody AddProductRequest addRequest){
         return stockService.addProduct(addRequest.name(), addRequest.price(), addRequest.quantity(), addRequest.reorder());
     }
 
     @PostMapping("/{name}/sell")
-    public Product sellProduct(@PathVariable String name, @RequestBody QuantityRequest request){
+    public Product sellProduct(@PathVariable String name, @Valid @RequestBody QuantityRequest request){
         return stockService.sellProduct(name, request.quantity());
     }
 
     @PostMapping("/{name}/receive")
-    public Product receiveProduct(@PathVariable String name, @RequestBody QuantityRequest request){
+    public Product receiveProduct(@PathVariable String name, @Valid @RequestBody QuantityRequest request){
         return stockService.receiveProduct(name, request.quantity());
     }
 }
