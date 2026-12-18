@@ -6,6 +6,6 @@ import jakarta.validation.constraints.PositiveOrZero;
 
 public record AddProductRequest(
         @NotBlank(message = "Name can not be empty") String name,
-        @Positive(message = "Price can not be a negative number") double price,
-        @PositiveOrZero(message = "Quantity has to 0 or more") int quantity,
+        @Positive(message = "Price must be greater than 0") double price,
+        @PositiveOrZero(message = "Quantity has to be 0 or more") int quantity,
         @PositiveOrZero(message = "Reorder amount has to be 0 or more") int reorder) { }

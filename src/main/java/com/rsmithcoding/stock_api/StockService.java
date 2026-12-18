@@ -62,10 +62,6 @@ public class StockService {
     @Transactional
     public Product sellProduct(String name, int quantity){
 
-        if (quantity <= 0) {
-            throw new InvalidQuantityException(quantity);
-        }
-
         Product product = findByName(name);
 
         if(!product.checkStock(quantity)){
@@ -81,10 +77,6 @@ public class StockService {
 
     @Transactional
     public Product receiveProduct(String name, int quantity){
-
-        if(quantity <= 0) {
-            throw new InvalidQuantityException(quantity);
-        }
 
         Product product = findByName(name);
         product.addStock(quantity);
