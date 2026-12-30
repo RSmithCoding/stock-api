@@ -7,6 +7,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
@@ -46,7 +48,7 @@ class ProductControllerTest {
 
     @Test
     void sellReturns200AndProduct() throws Exception {
-        when(stockService.sellProduct("pens", 10)).thenReturn(new Product("pens", 0.80, 40, 10));
+        when(stockService.sellProduct("pens", 10)).thenReturn(new Product("pens", new BigDecimal("0.80"), 40, 10));
 
         mockMvc.perform(post("/products/pens/sell")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -57,7 +59,7 @@ class ProductControllerTest {
 
     @Test
     void addProductReturns201() throws Exception {
-        when(stockService.addProduct("pencils", 0.50, 50, 10)).thenReturn(new Product("pencils", 0.50, 50, 10));
+        when(stockService.addProduct("pencils", new BigDecimal("0.50"), 50, 10)).thenReturn(new Product("pencils", new BigDecimal("0.50"), 50, 10));
 
         mockMvc.perform(post("/products")
                         .contentType(MediaType.APPLICATION_JSON)

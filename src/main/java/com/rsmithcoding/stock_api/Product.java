@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+import java.math.BigDecimal;
+
 @Entity
 public class Product {
     @Id
@@ -12,11 +14,12 @@ public class Product {
     private Long id;
     @Column(unique = true, nullable = false)
     private String name;
-    private double price;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
     private int quantity;
     private int reorder;
 
-    public Product(String name, double price, int quantity, int reorder){
+    public Product(String name, BigDecimal price, int quantity, int reorder){
         this.name = name;
         this.price = price;
         this.quantity = quantity;
@@ -41,15 +44,15 @@ public class Product {
         return this.quantity <= this.reorder;
     }
 
-    public double stockValue(){
-        return this.price * this.quantity;
+    public BigDecimal stockValue() {
+        return price.multiply(BigDecimal.valueOf(quantity));
     }
 
     public String getName(){
         return this.name;
     }
 
-    public double getPrice(){
+    public BigDecimal getPrice(){
         return this.price;
     }
 

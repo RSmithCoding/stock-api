@@ -3,6 +3,7 @@ package com.rsmithcoding.stock_api;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,10 +30,10 @@ public class StockService {
         return productRepository.findAll();
     }
 
-    public double totalStockValue(){
-        double total = 0;
+    public BigDecimal totalStockValue(){
+        BigDecimal total = BigDecimal.ZERO;
         for(Product product : productRepository.findAll()){
-            total += product.stockValue();
+            total = total.add(product.stockValue());
         }
         return total;
     }
@@ -49,7 +50,7 @@ public class StockService {
         return lowStock;
 
     }
-    public Product addProduct(String name, double price, int quantity, int reorder) {
+    public Product addProduct(String name, BigDecimal price, int quantity, int reorder) {
 
         Product product = new Product(name, price, quantity, reorder);
 

@@ -6,6 +6,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,14 +27,14 @@ class StockServiceTest {
 
     @Test
     void sellThrowsWhenNotEnoughStock() {
-        Product pens = new Product("pens", 0.80, 10, 5);
+        Product pens = new Product("pens", new BigDecimal("0.80"), 10, 5);
         when(productRepository.findByName("pens")).thenReturn(Optional.of(pens));
 
         assertThrows(InsufficientStockException.class,
                 () -> stockService.sellProduct("pens", 20));
 
         verify(productRepository, never()).save(any());
-        verify(historyService, never()).record(any(), any(), anyDouble(),anyInt());
+        verify(historyService, never()).record(any(), any(), any(),anyInt());
     }
 
     @Test
@@ -44,12 +45,12 @@ class StockServiceTest {
                 () -> stockService.sellProduct("rubbers", 20));
 
         verify(productRepository, never()).save(any());
-        verify(historyService, never()).record(any(), any(), anyDouble(),anyInt());
+        verify(historyService, never()).record(any(), any(), any(),anyInt());
     }
 
     @Test
     void sellReducesStockWhenSuccessful() {
-        Product pens = new Product("pens", 0.80, 10, 5);
+        Product pens = new Product("pens", new BigDecimal("0.80"), 10, 5);
 
         when(productRepository.findByName("pens")).thenReturn(Optional.of(pens));
         when(productRepository.save(any())).thenReturn(pens);
@@ -62,18 +63,18 @@ class StockServiceTest {
 
     @Test
     void sellRecordsHistoryWhenSuccessful() {
-        Product pens = new Product("pens", 0.80, 10, 5);
+        Product pens = new Product("pens", new BigDecimal("0.80"), 10, 5);
 
         when(productRepository.findByName("pens")).thenReturn(Optional.of(pens));
 
         stockService.sellProduct("pens", 5);
 
-        verify(historyService).record("sale", "pens", 0.80, 5);
+        verify(historyService).record("sale", "pens", new BigDecimal("0.80"), 5);
     }
 
     @Test
     void receiveAddsStockAndRecordsDelivery() {
-        Product pens = new Product("pens", 0.80, 10, 5);
+        Product pens = new Product("pens", new BigDecimal("0.80"), 10, 5);
 
         when(productRepository.findByName("pens")).thenReturn(Optional.of(pens));
         when(productRepository.save(any())).thenReturn(pens);
@@ -81,17 +82,17 @@ class StockServiceTest {
         stockService.receiveProduct("pens", 5);
         assertEquals(15, pens.getQuantity());
 
-        verify(historyService).record("delivery", "pens", 0.80, 5);
+        verify(historyService).record("delivery", "pens", new BigDecimal("0.80"), 5);
     }
 
     @Test
     void addingDuplicateThrowsDuplicateProduct() {
-        Product pens = new Product("pens", 0.80, 10, 5);
+        Product pens = new Product("pens", new BigDecimal("0.80"), 10, 5);
 
         when(productRepository.findByName("pens")).thenReturn(Optional.of(pens));
 
         assertThrows(DuplicateProductException.class,
-                () -> stockService.addProduct("pens", 0.80, 20, 4));
+                () -> stockService.addProduct("pens", new BigDecimal("0.80"), 20, 4));
 
         verify(productRepository, never()).save(any());
     }

@@ -2,6 +2,7 @@ package com.rsmithcoding.stock_api;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -23,7 +24,7 @@ public class HistoryController {
     }
 
     @GetMapping("/total")
-    public double grandTotal(@RequestParam(required = false) String status){
+    public BigDecimal grandTotal(@RequestParam(required = false) String status){
         if (status == null) {
             return historyService.grandTotal("all");
         }

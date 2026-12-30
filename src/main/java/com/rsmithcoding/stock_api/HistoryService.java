@@ -2,6 +2,7 @@ package com.rsmithcoding.stock_api;
 
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -13,7 +14,7 @@ public class HistoryService {
         this.historyRepository = historyRepository;
     }
 
-    public void record(String status, String name, double price, int quantity) {
+    public void record(String status, String name, BigDecimal price, int quantity) {
         HistoryItem history = new HistoryItem(status, name, price, quantity);
         historyRepository.save(history);
     }
@@ -26,11 +27,11 @@ public class HistoryService {
         return historyRepository.findByStatus(status);
     }
 
-    public double grandTotal(String status) {
-        double total = 0;
+    public BigDecimal grandTotal(String status) {
+        BigDecimal total = BigDecimal.ZERO;
         for(HistoryItem item : historyRepository.findAll()) {
             if (status.equals("all") || item.getStatus().equals(status)) {
-                total += item.lineTotal();
+                total = total.add(item.lineTotal());
             }
         }
         return total;
